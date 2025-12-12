@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>studentForm</title>
+</head>
+
+<body>
+
+    <h1 style="text-align: center">Student Form</h1>
+    <div id="userinfo" style="display: flex; justify-content: center;">
+        <form>
+
+            <table border="1" style=" padding: 5px; " id="studentForm">
+
+                <tr>
+                    <div class="userdetails">
+                        <th>Name</th>
+                        <td><input required id="name" name="name"></td>
+                    </div>
+                </tr>
+                <tr>
+                    <div class="userdetails">
+                        <th>Age</th>
+                        <td><input id="age" name="age"></td>
+                    </div>
+                </tr>
+                <tr>
+                    <div class="userdetails">
+                        <th>Gender</th>
+                        <td><input class="gender" name="gender" type="radio" value="male">male <input class="gender"
+                                name="gender" type="radio" value="female">Female</td>
+                    </div>
+                </tr>
+                <tr>
+                    <div class="userdetails">
+                        <th>Course</th>
+                        <td><select id="course" style=" width:100%;" name="course">
+                                <option>Javascript</option>
+                                <option>hTML</option>
+                                <option>CSS</option>
+                            </select></td>
+                    </div>
+                </tr>
+                <tr>
+                    <div class="userdetails">
+                        <th>Email</th>
+                        <td><input required id="email" name="email"></td>
+                    </div>
+                </tr>
+                <tr>
+                    <td colspan="2"><button id="btn"
+                            style="background-color: lightgreen; text-align: center;width: 100%;">save</button></td>
+                </tr>
+
+
+            </table>
+        </form>
+    </div>
+    <div style="display: flex; justify-content: center; margin-top: 10px;">
+        <table border="1" style="margin-top:5px;" id="usertable">
+            <thead>
+                <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Course</th>
+                <th>Email</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody></tbody>
+
+
+        </table>
+    </div>
+
+    <script>
+      let form =document.querySelector("form")
+      let usertable=document.getElementById("usertable").getElementsByTagName("tbody")[0]
+ 
+    form.addEventListener("submit",(e) =>{
+        e.preventDefault()
+
+    const formdata = new FormData(form);
+    let ud = {
+        name:formdata.get("name"),
+        age:formdata.get("age"),
+        gender:formdata.get("gender"),
+        course:formdata.get("course"),
+        email:formdata.get("email")
+    }
+    console.log(ud)
+    
+    const row = usertable.insertRow();
+
+    row.innerHTML=`
+    <td>${ud.name}</td>
+    <td>${ud.age}</td>
+    <td>${ud.gender}</td>
+    <td>${ud.course}</td>
+    <td>${ud.email}</td>
+    <td onclick="dlt(this)"><button>Delete</button></td>`
+
+    form.reset()
+    })
+
+    function dlt(button){
+        button.parentNode.remove()
+    }
+         
+    </script>
+
+</body>
+
+</html>
